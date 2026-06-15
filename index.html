@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Você ❤️</title>
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+    font-family:Arial,sans-serif;
+    overflow-x:hidden;
+}
+
+.container{
+    text-align:center;
+    padding:20px;
+    position:relative;
+    z-index:2;
+}
+
+img{
+    width:280px;
+    border-radius:20px;
+}
+
+button{
+    margin:8px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff6fa5;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.carta{
+    display:none;
+    max-width:650px;
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    margin:25px auto;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+    text-align:center;
+    line-height:1.8;
+}
+
+.carta h2{
+    color:#ff6fa5;
+}
+
+.carta p{
+    font-size:18px;
+}
+
+.coracao{
+    position:fixed;
+    color:pink;
+    font-size:25px;
+    animation:subir 5s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="https://i.pinimg.com/originals/fa/49/4e/fa494e85b6099eda29f75fa0ae547e7a.gif">
+
+<br>
+
+<button onclick="abrirCarta()">Abrir Carta ❤️</button>
+<button onclick="abrirQuiz()">Quiz 💖</button>
+<button onclick="mensagemSecreta()">🔒 Segredo</button>
+
+<div class="carta" id="carta">
+
+<h2>Para Você ❤️</h2>
+
+<p>
+Oii bb, vim aqui falar que independente do que aconteceu eu amo você muito.
+Certas coisas machucam e deixam a gente confuso, mas isso não muda o carinho enorme que eu sinto por você. ❤️
+</p>
+
+<p>
+Eu amo vc todos os dias e me importo muito com a sua felicidade.
+Não estou aqui pra te pressionar nem cobrar nada, só queria que você soubesse que eu amo vc dms muito, não é pouco não. ❤️
+</p>
+
+<p>
+Se algum dia eu te machuquei ou te decepcionei,
+peço desculpas. Nunca foi minha intenção. ❤️
+</p>
+
+</div>
+
+<div class="carta" id="quiz">
+
+<h2>Quiz do Amor ❤️</h2>
+
+<div id="p1">
+<p>1. Quem eu amo muito?</p>
+<button onclick="proximaPergunta(1)">Você ❤️</button>
+<button onclick="errou()">Outra pessoa 😡</button>
+</div>
+
+<div id="p2" style="display:none;">
+<p>2. Você é importante pra mim?</p>
+<button onclick="proximaPergunta(2)">Sim ❤️</button>
+<button onclick="errou()">Não 😢</button>
+</div>
+
+<div id="p3" style="display:none;">
+<p>3. Eu penso em você?</p>
+<button onclick="proximaPergunta(3)">Todo dia 🥰</button>
+<button onclick="errou()">Nunca 😡</button>
+</div>
+
+<div id="p4" style="display:none;">
+<p>4. Você merece ser feliz?</p>
+<button onclick="proximaPergunta(4)">Sim ❤️</button>
+<button onclick="errou()">Não 😭</button>
+</div>
+
+<div id="p5" style="display:none;">
+<p>5. Você deve responder só quem eu ou os outros? 😌❤️</p>
+<button onclick="proximaPergunta(5)">Eu ❤️</button>
+<button onclick="errou()">Os outros 😡</button>
+</div>
+
+<div id="p6" style="display:none;">
+<p>6. Quem é mais teimoso? 😂</p>
+<button onclick="proximaPergunta(6)">Eu 😅</button>
+<button onclick="errou()">Você 🤭</button>
+</div>
+
+<div id="p7" style="display:none;">
+<p>7. Quem ama mais? ❤️</p>
+<button onclick="proximaPergunta(7)">Eu 🥰</button>
+<button onclick="errou()">Você 😝</button>
+</div>
+
+<div id="p8" style="display:none;">
+<p>8. Quem sente mais saudade? 🥺</p>
+<button onclick="proximaPergunta(8)">Eu ❤️</button>
+<button onclick="errou()">Você 😏</button>
+</div>
+
+<div id="p9" style="display:none;">
+<p>9. Quem é mais apaixonado? 😍</p>
+<button onclick="finalQuiz()">Eu ❤️</button>
+<button onclick="errou()">Você 🤭</button>
+</div>
+
+<p id="resultado"></p>
+
+</div>
+
+<div class="carta" id="segredo">
+    <h2>💖 Mensagem Secreta</h2>
+
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGRXWok28ZW87wecN-dUXJNqDK8wlDa0jsbr0IdMDMzw&s=10" style="width:200px; border-radius:15px; margin:10px 0;">
+
+    <p>
+        Você chegou até aqui porque é importante pra mim...  
+        Só queria te lembrar disso: mesmo quando tudo fica confuso, ainda tem carinho aqui. ❤️
+    </p>
+</div>
+
+</div>
+
+<script>
+
+function abrirCarta(){
+    document.getElementById("carta").style.display="block";
+}
+
+function abrirQuiz(){
+    document.getElementById("quiz").style.display="block";
+}
+
+function mensagemSecreta(){
+    document.getElementById("segredo").style.display="block";
+}
+
+function proximaPergunta(numero){
+    document.getElementById("p"+numero).style.display="none";
+    document.getElementById("p"+(numero+1)).style.display="block";
+}
+
+function errou(){
+    alert("😡 Errou! Tenta de novo.");
+}
+
+function finalQuiz(){
+    document.getElementById("p9").style.display="none";
+
+    document.getElementById("resultado").innerHTML =
+    "❤️🥰 PARABÉNS ❤️🥰<br><br>" +
+    "Você completou o Quiz do Amor! 💌<br><br>" +
+    "🐻💖 Prêmio:<br>" +
+    "💋 1 milhão de beijos<br>" +
+    "🤗 uma surpresa misteriosa<br>" +
+    "❤️ Todo o meu amor";
+}
+
+function criarCoracao(){
+    let c=document.createElement("div");
+
+    c.className="coracao";
+    c.innerHTML="❤️";
+    c.style.left=Math.random()*100+"vw";
+
+    document.body.appendChild(c);
+
+    setTimeout(()=>{
+        c.remove();
+    },5000);
+}
+
+setInterval(criarCoracao,400);
+
+</script>
+
+</body>
+</html>
